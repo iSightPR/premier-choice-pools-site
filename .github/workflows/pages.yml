@@ -1,0 +1,38 @@
+name: Publish Premier Choice Pools
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'release/**'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Verify and unpack the site
+        run: |
+          cat release/site-release.* > "$RUNNER_TEMP/site-release.zip"
+          echo "923cb72fec00452300b097b13b85811769ffbef6c8a0e2c286c4cc9c7439a181  $RUNNER_TEMP/site-release.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/site-release.zip" -d site
+          test -s site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
