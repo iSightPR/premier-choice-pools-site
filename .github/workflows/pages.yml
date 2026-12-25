@@ -30,7 +30,7 @@ jobs:
           cat release/site-release.* > "$RUNNER_TEMP/site-release.zip"
           echo "923cb72fec00452300b097b13b85811769ffbef6c8a0e2c286c4cc9c7439a181  $RUNNER_TEMP/site-release.zip" | sha256sum --check
           unzip -q "$RUNNER_TEMP/site-release.zip" -d site
-          echo "777fd860c3c5302adef61b6fac475f0f7c3bf5cb83552fc8067ac76f0e755179  release/content-update.zip" | sha256sum --check
+          echo "ab23513eabfd27bb84eb29749b2544aa91721b43bc291ba942a63ccba08c920e  release/content-update.zip" | sha256sum --check
           unzip -oq release/content-update.zip -d site
           test -s site/index.html
       - uses: actions/upload-pages-artifact@v3
